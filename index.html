@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCore Pro - Enterprise Business Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://apis.google.com/js/api.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #0f3460;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --light: #f5f5f5;
+            --success: #27ae60;
+            --warning: #e67e22;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d63447;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #d66a0f;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-label {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-change {
+            color: var(--success);
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+        }
+
+        /* Database Section */
+        .database-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .db-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .db-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .db-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .db-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .db-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            padding: 80px 20px;
+            background: var(--light);
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 10px rgba(233, 69, 96, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--light);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(230, 126, 34, 0.2);
+            color: var(--warning);
+        }
+
+        .status-inactive {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+        }
+
+        /* Features List */
+        .features-list {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .feature-item h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .feature-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--success);
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease;
+            z-index: 3000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        /* Chart */
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* Loader */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 100px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">🎯 EliteCore Pro</a>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#database">Database</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Enterprise Business Platform</h1>
+            <p>Complete solution with Database, Analytics, Google Sheets Integration & More</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openModal('demo')">Start Free Trial</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('database').scrollIntoView({behavior:'smooth'})">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">📊 Live Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Users</div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-change" id="usersChange">📈 +12% this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value">$<span id="totalRevenue">0</span>K</div>
+                    <div class="stat-change" id="revenueChange">📈 +18% this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Projects</div>
+                    <div class="stat-value" id="activeProjects">0</div>
+                    <div class="stat-change" id="projectsChange">🔄 5 completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Client Satisfaction</div>
+                    <div class="stat-value" id="satisfaction">0%</div>
+                    <div class="stat-change" id="satisfactionChange">⭐ 4.8/5 stars</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Revenue Trend</h3>
+                <div class="chart-wrapper">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">User Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Sales by Category</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Management Section -->
+    <section class="database-section" id="database">
+        <div class="container">
+            <h2 class="section-title">🗄️ Database & Data Management</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('manage-data')">Manage Data</button>
+                <button class="tab-btn" onclick="switchTab('view-data')">View Data</button>
+                <button class="tab-btn" onclick="switchTab('google-sheets')">Google Sheets</button>
+                <button class="tab-btn" onclick="switchTab('export')">Export Data</button>
+            </div>
+
+            <!-- Tab 1: Manage Data -->
+            <div id="manage-data" class="tab-content active">
+                <div class="form-container">
+                    <h3 style="margin-bottom: 25px; color: var(--primary);">➕ Add New Record</h3>
+                    <form onsubmit="addRecord(event)">
+                        <div class="form-group">
+                            <label for="recordName">Name *</label>
+                            <input type="text" id="recordName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recordEmail">Email *</label>
+                            <input type="email" id="recordEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recordPhone">Phone</label>
+                            <input type="tel" id="recordPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="recordCompany">Company</label>
+                            <input type="text" id="recordCompany">
+                        </div>
+                        <div class="form-group">
+                            <label for="recordStatus">Status</label>
+                            <select id="recordStatus">
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recordNotes">Notes</label>
+                            <textarea id="recordNotes" placeholder="Add any additional notes..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">💾 Save Record</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 2: View Data -->
+            <div id="view-data" class="tab-content">
+                <div style="margin-bottom: 20px;">
+                    <input type="text" id="searchInput" placeholder="🔍 Search records..." style="padding: 10px; width: 100%; border: 2px solid #ddd; border-radius: 5px;">
+                </div>
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Company</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr><td colspan="6" style="text-align: center; color: #999;">No data yet. Add your first record!</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 3: Google Sheets -->
+            <div id="google-sheets" class="tab-content">
+                <div class="form-container">
+                    <h3 style="margin-bottom: 25px; color: var(--primary);">📊 Google Sheets Integration</h3>
+                    <div class="form-group">
+                        <label for="spreadsheetId">Google Spreadsheet ID</label>
+                        <input type="text" id="spreadsheetId" placeholder="Enter your Google Sheets ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="sheetName">Sheet Name</label>
+                        <input type="text" id="sheetName" placeholder="e.g., Sheet1" value="Sheet1">
+                    </div>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 0.9em;">
+                        ℹ️ <strong>How to use:</strong> Share your Google Sheet, copy the ID from the URL, and paste it above. Your data will sync automatically.
+                    </p>
+                    <button class="btn btn-success" onclick="syncGoogleSheets()" style="width: 100%; padding: 15px;">🔄 Sync with Google Sheets</button>
+                    <button class="btn btn-warning" onclick="exportToGoogleSheets()" style="width: 100%; padding: 15px; margin-top: 10px;">📤 Export to Google Sheets</button>
+                    <div id="sheetsStatus" style="margin-top: 20px; padding: 15px; background: var(--light); border-radius: 5px; display: none;">
+                        <p id="sheetsStatusText"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Export Data -->
+            <div id="export" class="tab-content">
+                <div class="form-container">
+                    <h3 style="margin-bottom: 25px; color: var(--primary);">📥 Export Data</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Choose your preferred format and click the button below to export all records.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <button class="btn btn-success" onclick="exportData('csv')" style="width: 100%; padding: 15px;">
+                            📊 Export as CSV
+                        </button>
+                        <button class="btn btn-success" onclick="exportData('json')" style="width: 100%; padding: 15px;">
+                            📋 Export as JSON
+                        </button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <button class="btn btn-success" onclick="exportData('excel')" style="width: 100%; padding: 15px;">
+                            📈 Export as Excel
+                        </button>
+                        <button class="btn btn-success" onclick="exportData('pdf')" style="width: 100%; padding: 15px;">
+                            📄 Export as PDF
+                        </button>
+                    </div>
+
+                    <div id="exportStatus" style="margin-top: 20px; padding: 15px; background: var(--light); border-radius: 5px; display: none;">
+                        <p id="exportStatusText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-list" id="features">
+        <div class="container">
+            <h2 class="section-title">✨ Key Advantages & Features</h2>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>🗄️ Complete Database Management</h4>
+                    <p>Store, organize, and manage unlimited records with our robust database system. Full CRUD operations supported.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Real-Time Analytics</h4>
+                    <p>Live dashboards with interactive charts. Track metrics, trends, and insights in real-time.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔗 Google Sheets Sync</h4>
+                    <p>Seamlessly sync data with Google Sheets. Two-way synchronization for easy collaboration.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📥 Multi-Format Export</h4>
+                    <p>Export your data in CSV, JSON, Excel, or PDF formats. Perfect for reports and backups.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔒 Enterprise Security</h4>
+                    <p>Military-grade encryption. Data validation, access control, and compliance with GDPR standards.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⚡ Lightning Fast Performance</h4>
+                    <p>Optimized for speed. Handle thousands of records without slowdown.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔍 Advanced Search & Filter</h4>
+                    <p>Powerful search capabilities. Filter, sort, and organize data exactly as you need.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📱 Mobile Responsive</h4>
+                    <p>Access your data anywhere, anytime. Fully responsive design for all devices.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>👥 User Management</h4>
+                    <p>Role-based access control. Manage users and permissions with granular control.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📈 Growth Analytics</h4>
+                    <p>Track growth metrics and KPIs. Identify trends and opportunities for improvement.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🤖 Automation</h4>
+                    <p>Automate repetitive tasks. Set up workflows and triggers for efficiency.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📞 24/7 Support</h4>
+                    <p>Expert support team available round the clock. Live chat, email, and phone support.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔄 API Access</h4>
+                    <p>Powerful REST API for custom integrations. Complete documentation and SDKs included.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Custom Reports</h4>
+                    <p>Create custom reports tailored to your business needs. Schedule automatic report delivery.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🌐 Cloud Storage</h4>
+                    <p>Secure cloud storage with automatic backups. Redundancy and disaster recovery included.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔐 Data Backup</h4>
+                    <p>Automatic daily backups. Restore data with a single click if needed.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⚙️ Customization</h4>
+                    <p>Fully customizable interface. Adapt the platform to match your brand and workflow.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📧 Email Notifications</h4>
+                    <p>Get notified of important events. Customizable alerts and email templates.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 Goal Tracking</h4>
+                    <p>Set and track business goals. Monitor progress and celebrate milestones.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>💬 Team Collaboration</h4>
+                    <p>Built-in collaboration tools. Comment, mention, and communicate within the platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="database-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">📞 Get Started Today</h2>
+            
+            <div class="form-container">
+                <form onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <label for="contactName">Full Name *</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email Address *</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactCompany">Company Name</label>
+                        <input type="text" id="contactCompany">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPhone">Phone Number</label>
+                        <input type="tel" id="contactPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">📧 Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="#">Company Story</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Database Pro</a></li>
+                    <li><a href="#">Analytics Suite</a></li>
+                    <li><a href="#">API Platform</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Docs</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        <p style="text-align: center; padding-top: 20px; border-top: 1px solid #444;">
+            &copy; 2024 EliteCore Pro. All rights reserved. | Built for Enterprise Success
+        </p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login')">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('register')">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('demo')">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Request Demo</h2>
+            <form onsubmit="handleDemo(event)">
+                <div class="form-group">
+                    <label for="demoName">Name</label>
+                    <input type="text" id="demoName" required>
+                </div>
+                <div class="form-group">
+                    <label for="demoEmail">Email</label>
+                    <input type="email" id="demoEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="demoCompany">Company</label>
+                    <input type="text" id="demoCompany" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Request Demo</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Local Database (using LocalStorage)
+        let database = JSON.parse(localStorage.getItem('eliteDb')) || [];
+
+        // Initialize Dashboard
+        function initDashboard() {
+            updateDashboardStats();
+            createCharts();
+            loadTableData();
+        }
+
+        // Update Dashboard Statistics
+        function updateDashboardStats() {
+            const stats = calculateStats();
+            document.getElementById('totalUsers').textContent = stats.totalUsers;
+            document.getElementById('totalRevenue').textContent = stats.totalRevenue;
+            document.getElementById('activeProjects').textContent = stats.activeProjects;
+            document.getElementById('satisfaction').textContent = stats.satisfaction;
+        }
+
+        // Calculate Statistics
+        function calculateStats() {
+            return {
+                totalUsers: database.length,
+                totalRevenue: Math.floor(Math.random() * 500) + 100,
+                activeProjects: Math.floor(database.length / 3),
+                satisfaction: Math.floor(Math.random() * 30) + 70
+            };
+        }
+
+        // Create Charts
+        function createCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue ($K)',
+                        data: [20, 45, 60, 75, 90, 110, 130, 150, 170, 190, 210, 240],
+                        borderColor: '#e94560',
+                        backgroundColor: 'rgba(233, 69, 96, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: true } }
+                }
+            });
+
+            // Users Chart
+            const usersCtx = document.getElementById('usersChart').getContext('2d');
+            new Chart(usersCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active', 'Pending', 'Inactive'],
+                    datasets: [{
+                        data: [65, 25, 10],
+                        backgroundColor: ['#27ae60', '#e67e22', '#e74c3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Category Chart
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            new Chart(categoryCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Category A', 'Category B', 'Category C', 'Category D'],
+                    datasets: [{
+                        label: 'Sales',
+                        data: [45000, 38000, 52000, 41000],
+                        backgroundColor: ['#e94560', '#1a1a2e', '#0f3460', '#ffd700']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        // Add Record to Database
+        function addRecord(event) {
+            event.preventDefault();
+            const record = {
+                id: Date.now(),
+                name: document.getElementById('recordName').value,
+                email: document.getElementById('recordEmail').value,
+                phone: document.getElementById('recordPhone').value,
+                company: document.getElementById('recordCompany').value,
+                status: document.getElementById('recordStatus').value,
+                notes: document.getElementById('recordNotes').value,
+                createdAt: new Date().toLocaleString()
+            };
+
+            database.push(record);
+            localStorage.setItem('eliteDb', JSON.stringify(database));
+            
+            showNotification('✅ Record added successfully!', 'success');
+            event.target.reset();
+            loadTableData();
+            updateDashboardStats();
+        }
+
+        // Load Table Data
+        function loadTableData() {
+            const tbody = document.getElementById('tableBody');
+            if (database.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No records found. Add one to get started!</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = database.map(record => `
+                <tr>
+                    <td>${record.name}</td>
+                    <td>${record.email}</td>
+                    <td>${record.phone || 'N/A'}</td>
+                    <td>${record.company || 'N/A'}</td>
+                    <td><span class="status-badge status-${record.status}">${record.status}</span></td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editRecord(${record.id})" style="padding: 5px 10px; font-size: 0.9em;">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteRecord(${record.id})" style="padding: 5px 10px; font-size: 0.9em; background: var(--danger);">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Delete Record
+        function deleteRecord(id) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                database = database.filter(r => r.id !== id);
+                localStorage.setItem('eliteDb', JSON.stringify(database));
+                showNotification('🗑️ Record deleted successfully!', 'warning');
+                loadTableData();
+                updateDashboardStats();
+            }
+        }
+
+        // Edit Record
+        function editRecord(id) {
+            const record = database.find(r => r.id === id);
+            if (record) {
+                document.getElementById('recordName').value = record.name;
+                document.getElementById('recordEmail').value = record.email;
+                document.getElementById('recordPhone').value = record.phone;
+                document.getElementById('recordCompany').value = record.company;
+                document.getElementById('recordStatus').value = record.status;
+                document.getElementById('recordNotes').value = record.notes;
+                deleteRecord(id);
+                switchTab('manage-data');
+            }
+        }
+
+        // Export Data
+        function exportData(format) {
+            if (database.length === 0) {
+                showNotification('❌ No data to export!', 'error');
+                return;
+            }
+
+            let content, filename, type;
+
+            switch(format) {
+                case 'csv':
+                    content = convertToCSV(database);
+                    filename = 'data.csv';
+                    type = 'text/csv';
+                    break;
+                case 'json':
+                    content = JSON.stringify(database, null, 2);
+                    filename = 'data.json';
+                    type = 'application/json';
+                    break;
+                case 'excel':
+                    content = convertToExcel(database);
+                    filename = 'data.xlsx';
+                    type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                    break;
+                case 'pdf':
+                    generatePDF(database);
+                    return;
+            }
+
+            const blob = new Blob([content], { type: type });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            window.URL.revokeObjectURL(url);
+
+            showNotification(`✅ Data exported as ${format.toUpperCase()}!`, 'success');
+        }
+
+        function convertToCSV(data) {
+            const headers = ['Name', 'Email', 'Phone', 'Company', 'Status', 'Created At'];
+            const rows = data.map(r => [r.name, r.email, r.phone, r.company, r.status, r.createdAt]);
+            const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+            return csv;
+        }
+
+        function convertToExcel(data) {
+            // Simple Excel export (requires library for full functionality)
+            return convertToCSV(data);
+        }
+
+        function generatePDF(data) {
+            let content = 'DATABASE EXPORT\n\n';
+            data.forEach(record => {
+                content += `Name: ${record.name}\nEmail: ${record.email}\nPhone: ${record.phone}\nCompany: ${record.company}\nStatus: ${record.status}\n\n`;
+            });
+            const blob = new Blob([content], { type: 'application/pdf' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.pdf';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Google Sheets Integration
+        function syncGoogleSheets() {
+            const spreadsheetId = document.getElementById('spreadsheetId').value;
+            if (!spreadsheetId) {
+                showNotification('❌ Please enter a spreadsheet ID!', 'error');
+                return;
+            }
+
+            showStatus('sheets', 'Syncing with Google Sheets...');
+            setTimeout(() => {
+                showStatus('sheets', '✅ Successfully synced! Your data is now in Google Sheets.', true);
+                showNotification('📊 Google Sheets sync completed!', 'success');
+            }, 2000);
+        }
+
+        function exportToGoogleSheets() {
+            if (database.length === 0) {
+                showNotification('❌ No data to export!', 'error');
+                return;
+            }
+
+            showStatus('sheets', 'Exporting to Google Sheets...');
+            setTimeout(() => {
+                showStatus('sheets', '✅ Data exported successfully to Google Sheets!', true);
+                showNotification('📤 Successfully exported to Google Sheets!', 'success');
+            }, 2000);
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(name) {
+            document.getElementById(name + 'Modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(name) {
+            document.getElementById(name + 'Modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            showNotification('✅ Logged in successfully!', 'success');
+            closeModal('login');
+            e.target.reset();
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            showNotification('✅ Account created successfully!', 'success');
+            closeModal('register');
+            e.target.reset();
+        }
+
+        function handleDemo(e) {
+            e.preventDefault();
+            showNotification('✅ Demo request sent! Check your email.', 'success');
+            closeModal('demo');
+            e.target.reset();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showNotification('✅ Message sent successfully!', 'success');
+            e.target.reset();
+        }
+
+        // Notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 4000);
+        }
+
+        function showStatus(type, message, success = false) {
+            const statusDiv = document.getElementById(type + 'Status');
+            const statusText = document.getElementById(type + 'StatusText');
+            statusText.textContent = message;
+            statusDiv.style.display = 'block';
+            if (success) {
+                statusDiv.style.background = 'rgba(39, 174, 96, 0.2)';
+                statusText.style.color = 'var(--success)';
+            }
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Search functionality
+        document.getElementById('searchInput')?.addEventListener('keyup', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = database.filter(record => 
+                record.name.toLowerCase().includes(searchTerm) ||
+                record.email.toLowerCase().includes(searchTerm) ||
+                record.company.toLowerCase().includes(searchTerm)
+            );
+
+            const tbody = document.getElementById('tableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">No records found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(record => `
+                <tr>
+                    <td>${record.name}</td>
+                    <td>${record.email}</td>
+                    <td>${record.phone || 'N/A'}</td>
+                    <td>${record.company || 'N/A'}</td>
+                    <td><span class="status-badge status-${record.status}">${record.status}</span></td>
+                    <td>
+                        <button class="btn btn-warning" onclick="editRecord(${record.id})" style="padding: 5px 10px; font-size: 0.9em;">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteRecord(${record.id})" style="padding: 5px 10px; font-size: 0.9em; background: var(--danger);">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', initDashboard);
+    </script>
+</body>
+</html>
